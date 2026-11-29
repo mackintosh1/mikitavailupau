@@ -38,13 +38,35 @@ export function photoAlt(project, index) {
 
 export function prepareEditorialImages() {
   const sizes = {
-    "gio-2": `${short} 100vw, ${compact} 100vw, 45vw`,
-    "gio-11": `${short} min(42vw, 31svh), ${compact} min(42vw, 31svh), min(12vw, 20svh)`,
     "surf-3": `${compact} 100vw, (min-aspect-ratio: 4/3) 113vh, 50vw`,
     "surf-21": `${compact} 100vw, (min-aspect-ratio: 4/3) 113vh, 42vw`,
+    "gio-2": `${short} 100vw, ${compact} 100vw, 45vw`,
+    "gio-11": `${short} min(42vw, 31svh), ${compact} min(42vw, 31svh), min(12vw, 20svh)`,
   };
-  for (const image of document.querySelectorAll("[data-responsive]")) {
-    const id = image.dataset.responsive;
-    setPhotoSource(image, id, sizes[id], id === "gio-11" ? "standard" : "full");
+  const images = [];
+  for (const [id, imageSizes] of Object.entries(sizes)) {
+    const image = document.querySelector(`[data-responsive="${id}"]`);
+    if (!image) continue;
+    setPhotoSource(image, id, imageSizes, id === "gio-11" ? "standard" : "full");
+    images.push(image);
   }
+
+  if (navigator.connection?.saveData) return;
+
+  async function preloadHiddenImages() {
+    for (const image of images) {
+      if (image.loading !== "lazy" || !image.closest(".screen[hidden]")) continue;
+      image.fetchPriority = "low";
+      image.loading = "eager";
+      await image.decode().catch(() => {});
+    }
+  }
+
+  function schedulePreload() {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(preloadHiddenImages, { timeout: 1000 });
+    else window.setTimeout(preloadHiddenImages, 250);
+  }
+
+  if (document.readyState === "complete") schedulePreload();
+  else window.addEventListener("load", schedulePreload, { once: true });
 }

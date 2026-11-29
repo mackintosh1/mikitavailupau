@@ -17,6 +17,7 @@ const viewer = initViewer({ dismiss: closeViewer, change: (hash) => navigate(has
 const bySlug = new Map(series.map((project) => [project.slug, project]));
 let current;
 let finishIntro;
+let leaveEditorial;
 
 prepareEditorialImages();
 document.querySelector(".menu-count").textContent = `(${twoDigits(series.length)})`;
@@ -66,15 +67,46 @@ function updatePageInfo(route) {
 }
 
 function editorialArrival(screen) {
-  const image = screen.querySelector(".photo-mask img");
-  if (image?.complete && image.naturalWidth) {
-    animate(image, [
-      { clipPath: "inset(100% 0 0)", transform: "scale(1.035)" },
-      { clipPath: "inset(0)", transform: "scale(1)" },
-    ], 675);
-  }
+  const images = [...screen.querySelectorAll(".photo-mask img")];
+  const arrival = new AbortController();
+  const { signal } = arrival;
   const copy = screen.querySelector(".split-copy, .instagram-heading, .contact-layout");
   if (copy) animate(copy, [{ opacity: 0, transform: "translate3d(0,16px,0)" }, { opacity: 1, transform: "none" }], 400, 145);
+
+  for (const [index, image] of images.entries()) {
+    image.fetchPriority = "high";
+    image.loading = "eager";
+    if (!canAnimate()) continue;
+
+    image.classList.add("motion-hidden");
+    const revealImage = () => {
+      if (signal.aborted) return;
+      image.classList.remove("motion-hidden");
+      if (!image.naturalWidth) return;
+      if (index === 0) {
+        animate(image, [
+          { clipPath: "inset(100% 0 0)", transform: "scale(1.035)" },
+          { clipPath: "inset(0)", transform: "scale(1)" },
+        ], 675);
+      } else {
+        animate(image, [{ opacity: 0 }, { opacity: 1 }], 300);
+      }
+    };
+    const decodeImage = () => image.decode().then(revealImage, () => {
+      if (signal.aborted) return;
+      // A viewport change can select a different srcset candidate during decoding.
+      if (!image.complete) {
+        image.addEventListener("load", decodeImage, { once: true, signal });
+        image.addEventListener("error", revealImage, { once: true, signal });
+      } else revealImage();
+    });
+    decodeImage();
+  }
+
+  return () => {
+    arrival.abort();
+    for (const image of images) image.classList.remove("motion-hidden");
+  };
 }
 
 function revealHome(fromGallery) {
@@ -99,6 +131,8 @@ function renderRoute({ initial = false } = {}) {
   const titleIsEntering = home.classList.contains("intro-running");
   finishIntro?.();
   finishIntro = undefined;
+  leaveEditorial?.();
+  leaveEditorial = undefined;
   cancelMotion();
   closeMenu(false);
 
@@ -138,7 +172,7 @@ function renderRoute({ initial = false } = {}) {
         { transform: "translate3d(0,-68px,0)", clipPath: "inset(100% 0 0)" }], 345, 0, () => outgoingTitle.remove());
     }
   } else if (switchingScreen && !initial && screen !== home) {
-    editorialArrival(screen);
+    leaveEditorial = editorialArrival(screen);
   }
 
   current = route;
