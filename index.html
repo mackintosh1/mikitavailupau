@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="The photography portfolio of Mikita Vailupau. Portraits, live music, surfing and sport.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mikita Vailupau — Photography">
+  <meta property="og:description" content="Selected photography by Mikita Vailupau.">
+  <title>Mikita Vailupau — Photography</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 9h16m-9 6h9"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#gallery">Skip to gallery</a>
+  <header class="site-header">
+    <a class="home-link" href="#home"><span>Mikita Vailupau</span><span>Home</span></a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="#instagram">Instagram</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-trigger icon-button" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
+      <svg aria-hidden="true"><use href="#icon-menu"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="screen home" id="home" aria-labelledby="home-title" tabindex="-1">
+      <a class="hero-photos" href="#gallery" aria-label="Open gallery">
+        <img class="hero-photo hero-blue" data-photo="nazare-2" src="assets/photos/nazare-2-480.webp" srcset="assets/photos/nazare-2-480.webp 480w, assets/photos/nazare-2-960.webp 960w, assets/photos/nazare-2-1400.webp 1400w" sizes="(max-width: 600px) 72vw, (max-width: 900px) 32vw, 23vw" width="480" height="640" alt="">
+        <img class="hero-photo hero-red" data-photo="gio-11" src="assets/photos/gio-11-480.webp" srcset="assets/photos/gio-11-480.webp 480w, assets/photos/gio-11-960.webp 960w, assets/photos/gio-11-1400.webp 1400w" sizes="(max-width: 600px) 72vw, (max-width: 900px) 32vw, 23vw" width="480" height="640" alt="">
+        <img class="hero-photo hero-front" data-photo="portrait-2" src="assets/photos/portrait-2-480.webp" srcset="assets/photos/portrait-2-480.webp 480w, assets/photos/portrait-2-960.webp 960w, assets/photos/portrait-2-1400.webp 1400w" sizes="(max-width: 600px) 72vw, (max-width: 900px) 32vw, 23vw" width="480" height="640" fetchpriority="high" alt="">
+      </a>
+      <h1 class="display-type home-title" id="home-title">
+        <span class="title-line"><span>Hello, I’m</span></span>
+        <span class="title-line"><span>Mikita</span></span>
+        <span class="title-line"><span>Vailupau</span></span>
+      </h1>
+      <p class="home-role">Photographer</p>
+      <footer class="screen-footer"><span>Mikita Vailupau</span><span>©2026</span></footer>
+    </section>
+
+    <section class="screen gallery subpage" id="gallery" aria-label="Gallery" tabindex="-1">
+      <ul class="gallery-track" id="gallery-track" aria-label="Photography series"></ul>
+      <noscript><p class="no-script"><a href="https://www.behance.net/c528e90a">Browse photography on Behance</a></p></noscript>
+      <div class="project-view" id="project-view" hidden>
+        <div class="project-scroll" tabindex="0" aria-label="Photographs in this series">
+          <div class="project-photos"></div>
+        </div>
+        <p class="project-count"></p>
+      </div>
+      <div class="gallery-controls" aria-label="Gallery controls">
+        <button type="button" class="icon-button round-button" id="gallery-prev" aria-label="Previous series">
+          <svg aria-hidden="true"><use href="#icon-left"/></svg>
+        </button>
+        <button type="button" class="icon-button round-button" id="gallery-next" aria-label="Next series">
+          <svg aria-hidden="true"><use href="#icon-right"/></svg>
+        </button>
+      </div>
+      <a class="icon-button round-button project-close" href="#gallery" aria-label="Back to gallery" hidden>
+        <svg aria-hidden="true"><use href="#icon-close"/></svg>
+      </a>
+      <div class="gallery-heading display-type">
+        <span class="gallery-total" aria-hidden="true">08</span>
+        <h2 id="gallery-title">Gallery</h2>
+      </div>
+    </section>
+
+    <section class="screen editorial instagram subpage" id="instagram" aria-labelledby="instagram-title" tabindex="-1">
+      <div class="instagram-big photo-mask">
+        <img data-responsive="gio-2" src="assets/photos/gio-2-960.webp" alt="Gio Pika at the microphone in Lisbon" loading="lazy" decoding="async">
+      </div>
+      <span class="display-type instagram-handle">@vailupauartist</span>
+      <a class="follow-link" href="https://www.instagram.com/vailupauartist/" target="_blank" rel="noopener noreferrer">Follow +</a>
+      <div class="instagram-small photo-mask">
+        <img data-responsive="gio-11" src="assets/photos/gio-11-480.webp" alt="Gio Pika silhouetted against red stage lights" loading="lazy" decoding="async">
+      </div>
+      <div class="instagram-heading">
+        <p>Check more of my<br>recent work on</p>
+        <h2 class="display-type" id="instagram-title">Instagram</h2>
+      </div>
+    </section>
+
+    <section class="screen editorial split about subpage" id="about" aria-labelledby="about-title" tabindex="-1">
+      <figure class="split-photo photo-mask">
+        <img data-responsive="surf-3" src="assets/photos/surf-3-960.webp" alt="A surfer holding a board amid breaking waves" loading="lazy" decoding="async">
+        <figcaption>Surfing | Caparica | Lisbon</figcaption>
+      </figure>
+      <div class="split-copy">
+        <h2 class="sr-only" id="about-title">About</h2>
+        <p>Mikita Vailupau is a photographer.</p>
+        <p>Available for freelance<br>and full-time work.</p>
+      </div>
+    </section>
+
+    <section class="screen editorial split contact subpage" id="contact" aria-labelledby="contact-title" tabindex="-1">
+      <div class="split-photo photo-mask">
+        <img data-responsive="surf-21" src="assets/photos/surf-21-960.webp" alt="A surfer airborne in a curtain of spray" loading="lazy" decoding="async">
+      </div>
+      <div class="contact-layout">
+        <div class="contact-links">
+          <span>@vailupauartist</span>
+          <a href="https://www.instagram.com/vailupauartist/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+        <a class="contact-message" href="https://www.behance.net/c528e90a" target="_blank" rel="noopener noreferrer">Drop a message +<span class="sr-only"> on Behance</span></a>
+        <h2 class="display-type" id="contact-title">Contact</h2>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="site-menu" id="site-menu" aria-label="Mobile navigation">
+    <div class="menu-top">
+      <a href="#home">Home</a>
+      <button type="button" class="icon-button menu-close" aria-label="Close menu" autofocus>
+        <svg aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <nav class="menu-links display-type" aria-label="Main">
+      <a href="#instagram">Instagram</a>
+      <a href="#gallery">Gallery <small class="menu-count">(08)</small></a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <footer class="screen-footer"><span>Mikita Vailupau</span><span>©2026</span></footer>
+  </dialog>
+
+  <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="viewer-title">
+    <h2 class="sr-only" id="viewer-title"></h2>
+    <div class="viewer-thumbnails" role="group" aria-label="Photographs"></div>
+    <figure class="viewer-current">
+      <div class="viewer-stage"></div>
+      <figcaption class="viewer-count" aria-live="polite"></figcaption>
+    </figure>
+    <div class="viewer-controls">
+      <button type="button" class="icon-button round-button photo-prev" aria-label="Previous photo">
+        <svg aria-hidden="true"><use href="#icon-left"/></svg>
+      </button>
+      <button type="button" class="icon-button round-button viewer-close" aria-label="Close photo viewer" autofocus>
+        <svg aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+      <button type="button" class="icon-button round-button photo-next" aria-label="Next photo">
+        <svg aria-hidden="true"><use href="#icon-right"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="intro" hidden aria-hidden="true"><span class="intro-counter display-type">0%</span></div>
+</body>
+</html>
