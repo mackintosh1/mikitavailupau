@@ -499,8 +499,8 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
   inset: 0;
   z-index: 20;
   background: var(--black);
-  pointer-events: none;
 }
+.js[data-intro-pending] .intro[hidden] { display: block !important; }
 .intro-counter {
   position: absolute;
   top: 35.15%;
@@ -508,7 +508,7 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
   font-size: min(12vw, 19svh);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  transform: translateY(var(--counter-y, 0));
+  transform: translateY(var(--counter-y, 70px));
 }
 .intro-counter::after {
   content: "";
@@ -658,5 +658,6 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
   .site-menu[open] { grid-template-rows: var(--header-height) minmax(0, 1fr) auto; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .js[data-intro-pending] .intro[hidden] { display: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

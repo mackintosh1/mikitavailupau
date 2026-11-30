@@ -143,7 +143,7 @@ export function enterHome(home, introOverlay, imagesReady, onReady) {
       const [nextTime, nextValue] = points[next];
       percent = value + (nextValue - value) * (elapsed - time) / (nextTime - time);
     }
-    if (!ready) percent = Math.min(percent, 99);
+    if (!ready && elapsed < 4500) percent = Math.min(percent, 99);
     const label = `${Math.round(percent)}%`;
     if (counter.textContent !== label) counter.textContent = label;
     const rise = Math.min(1, elapsed / 1250);

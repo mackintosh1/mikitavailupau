@@ -244,16 +244,6 @@ document.addEventListener("keydown", (event) => {
 window.addEventListener("popstate", () => renderRoute());
 window.addEventListener("hashchange", () => renderRoute());
 
-function playedIntro() {
-  try {
-    const played = sessionStorage.getItem("mv-intro-v3");
-    sessionStorage.setItem("mv-intro-v3", "1");
-    return Boolean(played);
-  } catch {
-    return false;
-  }
-}
-
 renderRoute({ initial: true });
 
 function startHomeIntro() {
@@ -279,4 +269,9 @@ function startHomeIntro() {
   };
 }
 
-if (current.section === "home" && !playedIntro()) finishIntro = startHomeIntro();
+const introKey = root.dataset.introPending;
+if (current.section === "home" && introKey) {
+  try { sessionStorage.setItem(introKey, "1"); } catch {}
+  finishIntro = startHomeIntro();
+}
+delete root.dataset.introPending;
